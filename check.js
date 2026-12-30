@@ -11,13 +11,13 @@ function getProblems(n) {
   const problems = [];
 
   if (n.qty <= 0) {
-  	problems.push("Bad quantity");
+    problems.push("Bad quantity");
   }
   if (n.price <= 0) {
-  	problems.push("Bad price");
+    problems.push("Bad price");
   }
   if (n.item == ``) {
-	problems.push("Bad item name");
+    problems.push("Bad item name");
   }
  
   return problems;
@@ -27,15 +27,22 @@ for (const line of lines) {
   const problems = getProblems(line);
 
   if (problems.length > 0) {
-	for (const problem of problems) {
-		console.log(`${line.id}: ${problem}`);
-	}
+    for (const problem of problems) {
+        console.log(`${line.id}: ${problem}`);
+    }
   }
   else {
-	total += (line.price * line.qty);
+    total += (line.price * line.qty);
   }
 }
 
 if (total > 0) {
   console.log(`total cost:  ${total}`);
+}
+
+const goodLines = lines.filter(line => getProblems(line).length === 0);
+console.log(`good lines: ${goodLines.length}`);
+
+for (const line of goodLines) {
+  console.log(line.id);
 }
