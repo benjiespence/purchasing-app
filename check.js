@@ -7,23 +7,35 @@ const lines = [
 ];
 let total = 0;
 
+function getProblems(n) {
+  const problems = [];
+
+  if (n.qty <= 0) {
+  	problems.push("Bad quantity");
+  }
+  if (n.price <= 0) {
+  	problems.push("Bad price");
+  }
+  if (n.item == ``) {
+	problems.push("Bad item name");
+  }
+ 
+  return problems;
+}
+
 for (const line of lines) {
-  let bFlag = true;
-  if (line.qty <= 0) {
-    console.log(`${line.id}: bad quantity`);
-    bFlag = false;
+  const problems = getProblems(line);
+
+  if (problems.length > 0) {
+	for (const problem of problems) {
+		console.log(`${line.id}: ${problem}`);
+	}
   }
-  if (line.price <= 0) {
-    console.log(`${line.id}: bad price`);
-    bFlag = false;
-  }
-  if (line.item == ``) {
-    console.log(`${line.id}: blank name`);
-    bFlag = false;
-  }
-  if (bFlag == true) {
-		total += (line.price * line.qty);
+  else {
+	total += (line.price * line.qty);
   }
 }
 
-console.log(`total cost:  ${total}`);
+if (total > 0) {
+  console.log(`total cost:  ${total}`);
+}
