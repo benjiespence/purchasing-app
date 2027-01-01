@@ -46,3 +46,6 @@ console.log(`good lines: ${goodLines.length}`);
 for (const line of goodLines) {
   console.log(line.id);
 }
+
+const stockedNames = lines.filter(line => line.qty > 0 && line.item > ``).map(line => line.item);
+console.log(stockedNames);
