@@ -49,3 +49,6 @@ for (const line of goodLines) {
 
 const stockedNames = lines.filter(line => line.qty > 0 && line.item > ``).map(line => line.item);
 console.log(stockedNames);
+
+const totalQty = lines.reduce((running, n) => running + n.qty, 0);
+console.log(`Total Quantity: ${totalQty}`);
